@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Celebration Journal</title>
+    <link rel="stylesheet" href="./celebration-journal.css" />
+  </head>
+  <body>
+    <main class="cj-container">
+      <header class="cj-hero">
+        <div class="hero-left">
+          <h1>Celebration Journal</h1>
+          <p class="cj-lead">
+            Record memories, notes and photos for your celebrations.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="sync-toggle" class="sync-btn">Enable Sync</button>
+          <button
+            id="sync-now"
+            class="sync-btn"
+            title="Pull and push changes now"
+          >
+            Sync now
+          </button>
+          <span id="sync-status" class="sync-status">Local</span>
+        </div>
+      </header>
+
+      <section class="cj-entry">
+        <form id="entry-form">
+          <div class="row">
+            <label>Date <input id="entry-date" type="date" required /></label>
+            <label
+              >Title
+              <input id="entry-title" type="text" placeholder="Short title"
+            /></label>
+          </div>
+          <label
+            >Entry
+            <textarea
+              id="entry-text"
+              rows="5"
+              placeholder="Write your memory..."
+            ></textarea>
+          </label>
+          <label
+            >Tags
+            <input
+              id="entry-tags"
+              type="text"
+              placeholder="comma-separated tags (e.g. Birthday, Family)"
+          /></label>
+          <div class="row">
+            <label class="file-label"
+              >Add image <input id="entry-image" type="file" accept="image/*"
+            /></label>
+            <div class="actions">
+              <button id="save-btn" type="submit">Save</button>
+              <button id="clear-form" type="button">Clear</button>
+            </div>
+          </div>
+          <div
+            class="autosave-status"
+            id="autosave-status"
+            aria-live="polite"
+          ></div>
+        </form>
+      </section>
+
+      <section class="cj-controls">
+        <input id="search" placeholder="Search entries..." />
+        <input id="filter-tags" placeholder="Filter by tag..." />
+        <div id="tag-cloud" class="tag-cloud" aria-label="Tags"></div>
+        <div class="mini-cal-wrap">
+          <div class="cal-nav">
+            <button id="cal-prev">‹</button><strong id="cal-title"></strong
+            ><button id="cal-next">›</button>
+          </div>
+          <div
+            id="mini-calendar"
+            class="mini-calendar"
+            aria-label="Calendar"
+          ></div>
+        </div>
+        <button id="export">Export JSON</button>
+        <input id="import-file" type="file" accept="application/json" />
+      </section>
+
+      <section id="entries" class="cj-entries" aria-live="polite"></section>
+      <div id="pagination" class="pagination" aria-label="Pagination">
+        <label
+          >Per page
+          <select id="page-size">
+            <option>5</option>
+            <option selected>10</option>
+            <option>20</option>
+          </select></label
+        >
+        <button id="page-prev">Previous</button>
+        <span id="page-info">Page 1</span>
+        <button id="page-next">Next</button>
+      </div>
+    </main>
+
+    <script src="./celebration-journal.js"></script>
+  </body>
+</html>
